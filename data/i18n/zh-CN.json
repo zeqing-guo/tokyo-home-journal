@@ -1,0 +1,150 @@
+{
+  "meta": {
+    "code": "zh-CN",
+    "name": "简体中文"
+  },
+  "ui": {
+    "docTitle": "Lambda 的东京家居逛街手帐 · {total} 家日本家具与家居小店",
+    "docDesc": "Lambda 私人收藏的 {total} 家日本家具、中古器物与生活杂货小店，手绘地图与东京家居逛街手帐。",
+    "logo": "Lambda 的逛街手帐",
+    "navMap": "手绘地图",
+    "navShops": "全部小店",
+    "navWish": "心动篮子",
+    "langButton": "换语言",
+    "langMenuTitle": "换一种语言逛逛～",
+    "heroHello": "ようこそ～ 欢迎来逛街！",
+    "heroTitleHtml": "Lambda 的东京<span class=\"hl\">家居逛街</span>手帐",
+    "heroLeadHtml": "把收藏了很久的 {total} 家日本家具、中古器物与生活杂货小店，<br class=\"pc\" />一家一家画进这本小本子里。挑一个街区，慢慢逛吧。",
+    "statTotal": "家小店",
+    "statRegions": "个街区",
+    "statVintage": "家中古",
+    "statHome": "家纯杂货",
+    "heroCta": "打开地图出发 →",
+    "heroAlt": "手绘街景：三间并排的家具小店，门口有猫和自行车",
+    "heroCaption": "某个下午，在街角发现的小店们",
+    "mapTitle": "手绘逛店地图",
+    "mapSub": "点一点街区小旗子，就能看到那里的店",
+    "mapAlt": "手绘地图",
+    "mapHint": "* 地图是心里的地图，不按真实比例哦",
+    "pinTitle": "{name}：{subtitle}",
+    "shopsTitle": "小店一览",
+    "shopsSub": "按街区、品类、风格筛一筛",
+    "filterRegion": "街区",
+    "filterScope": "卖什么",
+    "filterStyle": "风格",
+    "chipAllRegion": "全部",
+    "chipAllScope": "都看看",
+    "chipAllStyle": "不挑",
+    "searchPlaceholder": "搜店名、地名、标签… 比如「北欧」「自由之丘」",
+    "searchAria": "搜索小店",
+    "resultCount": "找到 {n} 家",
+    "regionCount": "{n} 家小店",
+    "emptyText": "这个组合下还没有收藏的小店呢～",
+    "emptyReset": "清空筛选，重新逛逛",
+    "cardWishHas": "{n} 件心动好物",
+    "cardWishNone": "心动好物 · 待收集",
+    "cardSite": "官网 ↗",
+    "artAlt": "{name} 的手绘小店图",
+    "artFallbackAlt": "{style} 风格小店插画",
+    "artPending": "小店画像绘制中 ✎",
+    "factArea": "街区",
+    "factTags": "在卖",
+    "factAddress": "地址",
+    "factSite": "官网",
+    "factIns": "Ins",
+    "btnSite": "去官网看看 ↗",
+    "btnMap": "在地图上找 🗺️",
+    "detailWishTitle": "在这家店的心动好物",
+    "wishUnnamed": "未命名的心动",
+    "wishLink": "看看 ↗",
+    "wishTitle": "心动篮子",
+    "wishSub": "逛店时偷偷记下的好物",
+    "wishBasketAlt": "装着椅子、纸灯、花瓶和咖啡杯的藤编篮子",
+    "wishEmptyStoreTitle": "篮子还空空的～",
+    "wishEmptyStoreText": "这家店的心动好物还没来得及记下来。下次去逛的时候，会把喜欢的椅子、灯和小杯子都放进来！",
+    "wishEmptyAllTitle": "心动篮子正在慢慢装满中",
+    "wishEmptyAllText": "每次逛店遇到怦然心动的椅子、灯具、小杯子，都会偷偷记在这里。现在还在收集中，过一阵子再来看看吧！",
+    "slotChair": "一把椅子",
+    "slotLamp": "一盏灯",
+    "slotCup": "一只杯子",
+    "footerText": "用铅笔和水彩慢慢画的东京家居逛街手帐 · 店铺信息以各店官网为准，出门前记得确认营业时间～",
+    "footerTiny": "made with ♡ by Lambda for fellow furniture lovers",
+    "close": "关闭",
+    "toTop": "回到顶部",
+    "loadErrorTitle": "小店们暂时躲起来了……",
+    "loadErrorText": "浏览器不允许直接用 file:// 读取数据，请在项目目录运行 {cmd} 后访问 {url} ～",
+    "authorBadge": "手帐主人",
+    "authorName": "Lambda（泽卿）",
+    "authorCaption": "Lambda · 泽卿",
+    "authorAvatarAlt": "Lambda（泽卿）头像：抱着香农迷宫小老鼠的奶牛猫",
+    "authorInvite": "如果你在东京或日本其他城市发现了宝藏家具、中古或家居小店，非常欢迎发邮件推荐给我，一起帮助大家发现更多好店～",
+    "authorEmailLabel": "写信推荐好店",
+    "authorBioHtml": "独立开发者 &amp; AI 内容创作者（Lambda Tech / 泽卿聊AI），做了 <a class=\"author-inline-link\" href=\"https://musiccup.app/\" target=\"_blank\" rel=\"noopener\">Music Cup</a>、<a class=\"author-inline-link\" href=\"https://apps.apple.com/app/tiimer/id6754963701\" target=\"_blank\" rel=\"noopener\">Tiimer</a> 和 <a class=\"author-inline-link\" href=\"https://documeow.ai/\" target=\"_blank\" rel=\"noopener\">DocuMeow</a> 等有趣的小产品。工作之余最爱穿梭在东京街角，逛家具、中古器物和生活杂货小店。"
+  },
+  "regions": {
+    "minato": {
+      "name": "港区",
+      "subtitle": "青山 / 六本木 / 芝公园 / 新桥 / 滨松町",
+      "short": "港区"
+    },
+    "shibuya": {
+      "name": "涩谷区",
+      "subtitle": "表参道 / 原宿 / 千駄谷 / 惠比寿 / 上原",
+      "short": "涩谷区"
+    },
+    "meguro": {
+      "name": "目黑区",
+      "subtitle": "目黑通 / 自由之丘 / 中目黑 / 碑文谷 / 中町",
+      "short": "目黑区"
+    },
+    "setagaya": {
+      "name": "世田谷区",
+      "subtitle": "下北泽 / 经堂 / 二子玉川 / 奥泽",
+      "short": "世田谷区"
+    },
+    "east-tokyo": {
+      "name": "江东・中央・千代田・台东",
+      "subtitle": "清澄白河 / 丰洲 / 银座 / 日本桥 / 藏前",
+      "short": "江东・中央・千代田・台东",
+      "shortMobile": "东边下町"
+    },
+    "other-tokyo": {
+      "name": "新宿・中野・品川・文京",
+      "subtitle": "新宿 / 中野 / 户越 / 千駄木",
+      "short": "新宿・中野・品川・文京",
+      "shortMobile": "新宿等"
+    },
+    "outside-tokyo": {
+      "name": "东京以外",
+      "subtitle": "神奈川 / 茨城 / 京都 / 神户",
+      "short": "东京以外"
+    }
+  },
+  "scopes": {
+    "furniture_and_home": {
+      "label": "家具 + 家居用品都卖",
+      "short": "家具+家居"
+    },
+    "home_only": {
+      "label": "仅家居用品",
+      "short": "仅家居用品"
+    }
+  },
+  "styles": {
+    "brand_modern": {
+      "label": "品牌 / 现代 / 设计师",
+      "short": "品牌·现代"
+    },
+    "vintage_antique": {
+      "label": "中古 / 古董 / 二手",
+      "short": "中古·古董"
+    },
+    "home_goods": {
+      "label": "器物 / 杂货 / 灯具",
+      "short": "器物·杂货"
+    }
+  },
+  "areas": {},
+  "tags": {},
+  "notes": {}
+}

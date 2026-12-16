@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Lambda 的东京家居逛街手帐 · 84 家日本家具与家居小店</title>
+  <meta name="description" content="Lambda 私人收藏的 84 家日本家具、中古器物与生活杂货小店，手绘地图与东京家居逛街手帐。" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='88'>🪑</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <!-- 公共字体：Klee One（日文店名兜底）+ Caveat（手写数字） -->
+  <link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&family=Caveat:wght@500;700&display=swap" rel="stylesheet" />
+  <!-- 语言专属字体：简体中文用完整 GB2312 覆盖的霞鹜文楷（LXGW WenKai），避免简中缺字 -->
+  <link id="langFont" rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-webfont@1.7.0/style.css" />
+  <script>
+    /* 尽早确定语言：?lang= → localStorage → 浏览器语言 → 简体中文。避免字体与文案闪烁 */
+    (function () {
+      var I = window.SHOP_I18N = {
+        storageKey: "tokyo-shop-journal.lang",
+        fallback: "zh-CN",
+        langs: [
+          { code: "zh-CN", glyph: "简", name: "简体中文",  short: "简中",  hi: "你好呀～",     color: "#e07a5f" },
+          { code: "zh-TW", glyph: "繁", name: "繁體中文",  short: "繁中",  hi: "哈囉～",       color: "#8fae7e" },
+          { code: "ja",    glyph: "あ", name: "日本語",    short: "日本語", hi: "こんにちは",   color: "#f0b2a3" },
+          { code: "en",    glyph: "A",  name: "English",   short: "EN",    hi: "Hello there!", color: "#7fa7c9" },
+          { code: "ko",    glyph: "한", name: "한국어",    short: "한국어", hi: "안녕하세요",   color: "#b39ccb" },
+          { code: "th",    glyph: "ก",  name: "ภาษาไทย",   short: "ไทย",   hi: "สวัสดีจ้า",    color: "#e6b450" },
+          { code: "vi",    glyph: "Ơ",  name: "Tiếng Việt", short: "VI",   hi: "Xin chào!",    color: "#6fa8a0" }
+        ],
+        fonts: {
+          "zh-CN": "https://cdn.jsdelivr.net/npm/lxgw-wenkai-webfont@1.7.0/style.css",
+          "zh-TW": "family=LXGW+WenKai+TC:wght@400;700&family=Chiron+GoRound+TC:wght@400;600",
+          "ja":    "family=Yusei+Magic&family=Zen+Maru+Gothic:wght@500;700",
+          "en":    "family=Patrick+Hand&family=Nunito:wght@400;600;700",
+          "ko":    "family=Jua&family=Gowun+Dodum",
+          "th":    "family=Itim&family=Mali:wght@400;600",
+          "vi":    "family=Patrick+Hand&family=Nunito:wght@400;600;700"
+        },
+        fontHref: function (code) {
+          var f = I.fonts[code] || I.fonts[I.fallback];
+          return f.indexOf("http") === 0 ? f : "https://fonts.googleapis.com/css2?" + f + "&display=swap";
+        },
+        normalize: function (v) {
+          if (!v) return null;
+          v = String(v).trim().toLowerCase().replace("_", "-");
+          if (/^zh-(tw|hk|mo|hant)/.test(v) || v === "tw" || v === "hk") return "zh-TW";
+          if (/^zh/.test(v) || v === "cn") return "zh-CN";
+          if (/^(ja|jp)/.test(v)) return "ja";
+          if (/^(ko|kr)/.test(v)) return "ko";
+          if (/^th/.test(v)) return "th";
+          if (/^vi|^vn/.test(v)) return "vi";
+          if (/^en/.test(v)) return "en";
+          return null;
+        }
+      };
+      var stored = null;
+      try { stored = localStorage.getItem(I.storageKey); } catch (e) {}
+      var fromUrl = I.normalize(new URLSearchParams(location.search).get("lang"));
+      var browser = (navigator.languages || [navigator.language]).map(I.normalize).filter(Boolean)[0];
+      var lang = fromUrl || I.normalize(stored) || browser || I.fallback;
+      I.initial = lang;
+      document.documentElement.lang = lang;
+      document.getElementById("langFont").href = I.fontHref(lang);
+      if (lang !== I.fallback) {
+        // 非默认语言：文案载入前先把页面藏一下（最多 2.5 秒）
+        document.documentElement.classList.add("i18n-loading");
+        setTimeout(function () { document.documentElement.classList.remove("i18n-loading"); }, 2500);
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- 手绘描边用的 SVG 滤镜 -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <filter id="wobble"><feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="3" /><feDisplacementMap in="SourceGraphic" scale="3" /></filter>
+  </svg>
+
+  <header class="topbar" id="topbar">
+    <a class="logo" href="#top"><span class="logo-chair">🪑</span><span class="logo-text" data-i18n="logo">Lambda 的逛街手帐</span></a>
+    <nav>
+      <a href="#map" data-i18n="navMap">手绘地图</a>
+      <a href="#shops" data-i18n="navShops">全部小店</a>
+    </nav>
+    <!-- 语言切换：像一枚贴在手账角上的小邮票 -->
+    <div class="lang" id="lang">
+      <button class="lang-btn" id="langBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="langMenu" data-i18n-attr="title:langButton;aria-label:langButton">
+        <span class="lang-glyph" id="langGlyph" aria-hidden="true">简</span>
+        <span class="lang-name" id="langName">简中</span>
+        <span class="lang-caret" aria-hidden="true">▾</span>
+      </button>
+      <div class="lang-menu" id="langMenu" hidden>
+        <span class="tape tape-yellow"></span>
+        <p class="lang-title" data-i18n="langMenuTitle">换一种语言逛逛～</p>
+        <ul id="langList" role="menu"></ul>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-text">
+        <p class="hello" data-i18n="heroHello">ようこそ～ 欢迎来逛街！</p>
+        <h1 data-i18n-html="heroTitleHtml">Lambda 的东京<span class="hl">家居逛街</span>手帐</h1>
+        <p class="lead" data-i18n-html="heroLeadHtml">把收藏了很久的 <b class="num" data-stat="total">84</b> 家日本家具、中古器物与生活杂货小店，<br class="pc" />一家一家画进这本小本子里。挑一个街区，慢慢逛吧。</p>
+        <ul class="stats">
+          <li class="sticker s1"><b data-stat="total">84</b><span data-i18n="statTotal">家小店</span></li>
+          <li class="sticker s2"><b data-stat="regions">7</b><span data-i18n="statRegions">个街区</span></li>
+          <li class="sticker s3"><b data-stat="vintage">31</b><span data-i18n="statVintage">家中古</span></li>
+          <li class="sticker s4"><b data-stat="home">17</b><span data-i18n="statHome">家纯杂货</span></li>
+        </ul>
+        <a class="btn-big" href="#map" data-i18n="heroCta">打开地图出发 →</a>
+      </div>
+      <figure class="hero-art polaroid tilt-r">
+        <span class="tape tape-pink"></span>
+        <img src="assets/images/hero-street.jpg" alt="手绘街景：三间并排的家具小店，门口有猫和自行车" data-i18n-attr="alt:heroAlt" />
+        <figcaption data-i18n="heroCaption">某个下午，在街角发现的小店们</figcaption>
+      </figure>
+    </section>
+
+    <!-- 地图 -->
+    <section class="map-section" id="map">
+      <h2 class="section-title"><span data-i18n="mapTitle">手绘逛店地图</span><small data-i18n="mapSub">点一点街区小旗子，就能看到那里的店</small></h2>
+      <div class="map-wrap">
+        <img class="map-img" src="assets/images/hand-drawn-map.jpg?v=2" alt="手绘地图" data-i18n-attr="alt:mapAlt" />
+        <div class="map-pins" id="mapPins"></div>
+      </div>
+      <p class="map-hint" data-i18n="mapHint">* 地图是心里的地图，不按真实比例哦</p>
+    </section>
+
+    <!-- 店铺 -->
+    <section class="shops-section" id="shops">
+      <h2 class="section-title"><span data-i18n="shopsTitle">小店一览</span><small data-i18n="shopsSub">按街区、品类、风格筛一筛</small></h2>
+
+      <div class="filters" id="filters">
+        <div class="filter-row">
+          <span class="filter-label" data-i18n="filterRegion">街区</span>
+          <div class="chips" id="regionChips"></div>
+        </div>
+        <div class="filter-row">
+          <span class="filter-label" data-i18n="filterScope">卖什么</span>
+          <div class="chips" id="scopeChips"></div>
+        </div>
+        <div class="filter-row">
+          <span class="filter-label" data-i18n="filterStyle">风格</span>
+          <div class="chips" id="styleChips"></div>
+        </div>
+        <div class="filter-row search-row">
+          <label class="search">
+            <span aria-hidden="true">🔍</span>
+            <input id="searchInput" type="search" placeholder="搜店名、地名、标签… 比如「北欧」「自由之丘」"
+              data-i18n-attr="placeholder:searchPlaceholder;aria-label:searchAria" />
+          </label>
+          <span class="result-count" id="resultCount" aria-live="polite"></span>
+        </div>
+      </div>
+
+      <div id="shopList" class="shop-list"></div>
+    </section>
+  </main>
+
+  <footer class="footer" id="about">
+    <div class="author-card">
+      <span class="tape tape-yellow"></span>
+      <figure class="author-polaroid">
+        <span class="tape tape-pink"></span>
+        <img src="assets/images/lambda-avatar.jpg" alt="Lambda（泽卿）头像：抱着香农迷宫小老鼠的奶牛猫" data-i18n-attr="alt:authorAvatarAlt" loading="lazy" />
+        <figcaption data-i18n="authorCaption">Lambda · 泽卿</figcaption>
+      </figure>
+      <div class="author-info">
+        <span class="author-badge" data-i18n="authorBadge">手帐主人</span>
+        <h3 data-i18n="authorName">Lambda（泽卿）</h3>
+        <p class="author-bio" data-i18n-html="authorBioHtml">独立开发者 &amp; AI 内容创作者（Lambda Tech / 泽卿聊AI），做了 <a class="author-inline-link" href="https://musiccup.app/" target="_blank" rel="noopener">Music Cup</a>、<a class="author-inline-link" href="https://apps.apple.com/app/tiimer/id6754963701" target="_blank" rel="noopener">Tiimer</a> 和 <a class="author-inline-link" href="https://documeow.ai/" target="_blank" rel="noopener">DocuMeow</a> 等有趣的小产品。工作之余最爱穿梭在东京街角，逛家具、中古器物和生活杂货小店。</p>
+        <p class="author-invite" data-i18n="authorInvite">如果你在东京或日本其他城市发现了宝藏家具、中古或家居小店，非常欢迎发邮件推荐给我，一起帮助大家发现更多好店～</p>
+        <div class="author-links">
+          <a class="author-mail" href="mailto:zeqing@lambdaintheshell.com">
+            <span aria-hidden="true">✉️</span>
+            <span>zeqing@lambdaintheshell.com</span>
+          </a>
+        </div>
+      </div>
+    </div>
+    <p class="footer-note" data-i18n="footerText">用铅笔和水彩慢慢画的东京家居逛街手帐 · 店铺信息以各店官网为准，出门前记得确认营业时间～</p>
+    <p class="tiny" data-i18n="footerTiny">made with ♡ by Lambda for fellow furniture lovers</p>
+  </footer>
+
+  <!-- 店铺详情弹窗 -->
+  <div class="modal" id="modal" aria-hidden="true">
+    <div class="modal-backdrop" data-close></div>
+    <article class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" data-close aria-label="关闭" data-i18n-attr="aria-label:close">✕</button>
+      <div id="modalBody"></div>
+    </article>
+  </div>
+
+  <button class="to-top" id="toTop" aria-label="回到顶部" data-i18n-attr="aria-label:toTop">↑</button>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
