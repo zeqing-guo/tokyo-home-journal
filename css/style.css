@@ -311,8 +311,8 @@ main { max-width: 1240px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 40px); }
 /* ---------- 筛选 ---------- */
 .shops-section { padding: 10px 0 60px; }
 .filters {
-  position: sticky; top: var(--topbar-h); z-index: 20;
-  background: rgba(251, 248, 239, .94); backdrop-filter: blur(6px);
+  position: relative;
+  background: var(--paper-2);
   border: 2px solid var(--line); border-radius: 18px 22px 16px 24px / 22px 16px 24px 18px;
   padding: 14px 18px; margin-bottom: 36px; box-shadow: var(--shadow);
   display: grid; gap: 8px;
@@ -346,9 +346,7 @@ main { max-width: 1240px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 40px); }
 .result-count b { font-family: var(--latin); font-size: 24px; color: var(--tomato); }
 
 @media (max-width: 720px) {
-  .filters { position: static; padding: 12px; }
-  /* 筛选栏不吸顶了，只需避开顶栏（JS 也会把 --filters-h 置 0，这里双保险） */
-  #shopList, .region-group, .card { scroll-margin-top: 14px; }
+  .filters { padding: 12px; }
   .filter-label { min-width: 100%; margin-bottom: -6px; }
 }
 
